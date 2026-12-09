@@ -746,7 +746,7 @@ export default function App() {
                     >
                       Baseline Code
                     </a>{" "}
-                    <strong>(Results updated: Dec. 9, 2026)</strong>
+                    <strong>(Dev results updated)</strong>
                   </p>
                 </div>
                 <p>
