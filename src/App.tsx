@@ -745,7 +745,8 @@ export default function App() {
                       aria-label="Open the RMS-AQA baseline code repository on GitHub"
                     >
                       Baseline Code
-                    </a>
+                    </a>{" "}
+                    <strong>(Results updated: Dec. 9, 2026)</strong>
                   </p>
                 </div>
                 <p>
