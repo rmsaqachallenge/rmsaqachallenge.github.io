@@ -634,7 +634,7 @@ export default function App() {
                 <h3 id="test-data-title">Test data</h3>
                 <p className="dataset-subsection__intro">The test data consist of:</p>
                 <ul className="dataset-facts">
-                  <li><strong>Audio clips:</strong> <strong>2K</strong> real-recorded clips.</li>
+                  <li><strong>Audio clips:</strong> <strong>3K</strong> real-recorded clips.</li>
                   <li><strong>Two-stage QA pairs:</strong> <strong>3K</strong> pairs.</li>
                 </ul>
                 <p className="dataset-note">
