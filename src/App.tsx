@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowDown,
   AudioLines,
+  Download,
+  FileCode2,
+  FileSpreadsheet,
   Mail,
   Menu,
   Network,
@@ -759,13 +762,32 @@ export default function App() {
               <section className="resource-subsection" aria-labelledby="submission-title">
                 <h3 id="submission-title">Submission</h3>
                 <p>
-                  Participants submit two predictions for every evaluation sample: one for the
-                  Stage-1 event-grounding question and one for the Stage-2 reasoning question.
-                  Submissions must also include answer files for the official evaluation set, a
-                  brief system description, and a declaration of all external data and pretrained
-                  models. The organizing committee will verify compliance from the submitted report
-                  and may request reproduction materials when needed.
+                  Each team may submit <strong>one system</strong> for official evaluation. Email the following <strong>three
+                  files</strong> to <a href="mailto:rmsaqa.2027@gmail.com"><strong>rmsaqa.2027@gmail.com</strong></a>:
+                  a <strong>prediction CSV</strong>, a <strong>system-description YAML</strong>, and a <strong>technical report</strong> of <strong>two or more pages</strong>.
                 </p>
+                <div className="submission-template-grid" aria-label="Submission templates">
+                  <a className="submission-template" href="/submit_template.zip" download>
+                    <span className="submission-template__icon" aria-hidden="true"><FileSpreadsheet size={21} /></span>
+                    <span className="submission-template__copy">
+                      <strong>CSV and YAML templates</strong>
+                      <small>Download the submission template package</small>
+                    </span>
+                    <Download className="submission-template__download" size={18} aria-hidden="true" />
+                  </a>
+                  <a className="submission-template" href="https://cmsworkshops.com/ICASSP2027/papers/paper_kit.php" target="_blank" rel="noopener noreferrer">
+                    <span className="submission-template__icon" aria-hidden="true"><FileCode2 size={21} /></span>
+                    <span className="submission-template__copy">
+                      <strong>Technical report template</strong>
+                      <small>Use the official ICASSP 2027 paper template</small>
+                    </span>
+                  </a>
+                </div>
+                <div className="submission-format-note">
+                  <p><strong>CSV:</strong> fill in <strong>both answer columns</strong> with the predicted <strong>answer-option labels</strong>.</p>
+                  <p><strong>YAML:</strong> describe the submitted system, mark <strong>exactly one corresponding author</strong>, and declare all <strong>external datasets and pretrained models</strong>. Keep the <strong>field names unchanged</strong>.</p>
+                  <p><strong>Technical report:</strong> describe the submitted system in <strong>two or more pages</strong> using the <strong>ICASSP 2027 paper template</strong>.</p>
+                </div>
               </section>
 
               <section className="resource-subsection" aria-labelledby="guidelines-title">

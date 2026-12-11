@@ -1285,6 +1285,102 @@ svg {
   gap: 4px;
 }
 
+.submission-template-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0 18px;
+}
+
+.submission-template {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--page);
+  color: var(--text);
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.submission-template:hover {
+  border-color: rgba(0, 113, 227, 0.38);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.submission-template:focus-visible {
+  outline: 3px solid rgba(0, 113, 227, 0.35);
+  outline-offset: 3px;
+}
+
+.submission-template__icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(0, 143, 122, 0.1);
+  color: var(--teal);
+}
+
+.submission-template:nth-child(2) .submission-template__icon {
+  background: rgba(0, 113, 227, 0.1);
+  color: var(--blue-dark);
+}
+
+.submission-template__copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.submission-template__copy strong {
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.submission-template__copy small {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 0.77rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.submission-template__download {
+  color: var(--blue-dark);
+}
+
+.submission-format-note {
+  display: grid;
+  gap: 5px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--teal);
+  background: rgba(0, 143, 122, 0.055);
+}
+
+.submission-format-note p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+.submission-format-note code {
+  padding: 0.12em 0.35em;
+  border-radius: 5px;
+  background: rgba(29, 29, 31, 0.07);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
 .resource-subsection .resource-pending {
   margin-bottom: 0;
   color: var(--blue-dark);
@@ -1741,6 +1837,19 @@ svg {
 
   .resource-subsection h3 {
     font-size: 1.4rem;
+  }
+
+  .submission-template-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .submission-template {
+    min-height: 72px;
+  }
+
+  .submission-format-note p {
+    font-size: 0.96rem;
+    line-height: 1.62;
   }
 
   .taxonomy-block {
