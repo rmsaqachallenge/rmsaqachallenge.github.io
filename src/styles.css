@@ -1369,6 +1369,26 @@ svg {
   gap: 4px;
 }
 
+.resource-subsection .submission-email-subject {
+  text-align: left;
+}
+
+.submission-email-subject strong {
+  white-space: nowrap;
+}
+
+.submission-email-subject code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+
 .submission-template-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1535,6 +1555,15 @@ svg {
   color: var(--text);
   font-weight: 700;
   letter-spacing: -0.015em;
+}
+
+.timeline-row--complete,
+.timeline-row--complete time {
+  color: var(--text-muted);
+}
+
+.timeline-row--complete s {
+  text-decoration-thickness: 1px;
 }
 
 .committee-list {

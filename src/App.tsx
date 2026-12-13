@@ -36,7 +36,7 @@ const timelineItems = [
   { date: "Jan. 7, 2027", dateTime: "2027-01-07", event: "Two-page papers due (by invitation)" },
   { date: "Jan. 21, 2027", dateTime: "2027-01-21", event: "Two-page paper acceptance notification" },
   { date: "Jan. 28, 2027", dateTime: "2027-01-28", event: "Camera-ready two-page papers due" },
-  { date: "May 16-21, 2027", dateTime: "2027-05-16", event: "RMS-AQA challenge session at ICASSP 2027, Toronto, Canada" },
+  { date: "May 16-21, 2027", dateTime: "2027-05-16", endDate: "2027-05-21", event: "RMS-AQA challenge session at ICASSP 2027, Toronto, Canada" },
 ] as const;
 
 const committeeMembers = [
@@ -340,6 +340,7 @@ function SectionHeading({
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("overview");
+  const todayAoE = new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
   const heroVisualRef = useRef<HTMLDivElement>(null);
@@ -785,6 +786,13 @@ export default function App() {
                   files</strong> to <a href="mailto:rmsaqa.2027@gmail.com"><strong>rmsaqa.2027@gmail.com</strong></a>:
                   a <strong>prediction CSV</strong>, a <strong>system-description YAML</strong>, and a <strong>technical report</strong> of <strong>two or more pages</strong>.
                 </p>
+                <p className="submission-email-subject">
+                  <strong>Email subject:</strong>{" "}
+                  <code>RMS-AQA+&lt;TeamName&gt;+&lt;Institute&gt;+Submission</code>
+                </p>
+                <p>
+                  We will reply with a <strong>confirmation email</strong> once we receive your submission.
+                </p>
                 <div className="submission-template-grid" aria-label="Submission templates">
                   <a className="submission-template" href="/submit_template.zip" download>
                     <span className="submission-template__icon" aria-hidden="true"><FileSpreadsheet size={21} /></span>
@@ -869,12 +877,20 @@ export default function App() {
               description="Key dates for registration, data release, evaluation, submissions, and the ICASSP 2027 challenge session. All dates and times are Anywhere on Earth (AoE, UTC−12)."
             />
             <ol className="timeline-list" role="list">
-              {timelineItems.map(({ date, dateTime, event }) => (
-                <li className="timeline-row" key={`${date}-${event}`}>
-                  <time dateTime={dateTime}>{date}:</time>{" "}
-                  <span>{event}</span>
-                </li>
-              ))}
+              {timelineItems.map((item) => {
+                const { date, dateTime, event } = item;
+                const completed = ("endDate" in item ? item.endDate : dateTime) < todayAoE;
+                const content = <><time dateTime={dateTime}>{date}:</time>{" "}<span>{event}</span></>;
+                return (
+                  <li
+                    className={`timeline-row${completed ? " timeline-row--complete" : ""}`}
+                    key={`${date}-${event}`}
+                    aria-label={completed ? `${date}: ${event} (completed)` : undefined}
+                  >
+                    {completed ? <s>{content}</s> : content}
+                  </li>
+                );
+              })}
             </ol>
 
           </div>
