@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowDown,
+  ArrowUpRight,
   AudioLines,
   Download,
   FileCode2,
   FileSpreadsheet,
   Mail,
+  Megaphone,
   Menu,
   Network,
   Sparkles,
@@ -485,6 +487,23 @@ export default function App() {
       </header>
 
       <main id="main-content">
+        <aside className="release-announcement" aria-labelledby="test-release-title">
+          <div className="container release-announcement__inner">
+            <Megaphone className="release-announcement__icon" size={26} aria-hidden="true" />
+            <div className="release-announcement__copy">
+              <p id="test-release-title">Test set released</p>
+              <p>The RMS-AQA test set is now available in our Hugging Face dataset repository.</p>
+            </div>
+            <a
+              className="release-announcement__link"
+              href="https://huggingface.co/datasets/PeacefulData/RMS-AQA"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on Hugging Face <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
         <section className="hero" id="top">
           <div className="hero-grid" />
           <div className="hero-glow hero-glow--left" />
