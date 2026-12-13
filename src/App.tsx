@@ -487,23 +487,6 @@ export default function App() {
       </header>
 
       <main id="main-content">
-        <aside className="release-announcement" aria-labelledby="test-release-title">
-          <div className="container release-announcement__inner">
-            <Megaphone className="release-announcement__icon" size={26} aria-hidden="true" />
-            <div className="release-announcement__copy">
-              <p id="test-release-title">Test set released</p>
-              <p>The RMS-AQA test set is now available in our Hugging Face dataset repository.</p>
-            </div>
-            <a
-              className="release-announcement__link"
-              href="https://huggingface.co/datasets/PeacefulData/RMS-AQA"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View on Hugging Face <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </aside>
         <section className="hero" id="top">
           <div className="hero-grid" />
           <div className="hero-glow hero-glow--left" />
@@ -539,6 +522,23 @@ export default function App() {
                 <div><strong>2 stages</strong><span>Grounded reasoning</span></div>
                 <div><strong>6 categories</strong><span>Understanding tasks</span></div>
               </div>
+              <aside className="release-announcement" aria-labelledby="test-release-title">
+                <div className="release-announcement__inner">
+                  <Megaphone className="release-announcement__icon" size={21} aria-hidden="true" />
+                  <div className="release-announcement__copy">
+                    <p id="test-release-title">Test set released</p>
+                    <p>Now available on Hugging Face.</p>
+                  </div>
+                  <a
+                    className="release-announcement__link"
+                    href="https://huggingface.co/datasets/PeacefulData/RMS-AQA"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View test set <ArrowUpRight size={18} aria-hidden="true" />
+                  </a>
+                </div>
+              </aside>
             </div>
             <div className="hero__visual" ref={heroVisualRef}>
               <AudioField />
